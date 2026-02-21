@@ -1,0 +1,520 @@
+---
+# API Gateway routes configuration for the query handler
+
+openapi: 3.0.1
+info:
+  title: Media Query API
+  description: API for querying and managing media files with tags
+  version: 1.0.0
+paths:
+  /search-by-upload-image:
+    options:
+      responses:
+        '200':
+          description: CORS support
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+            Access-Control-Allow-Methods:
+              schema:
+                type: string
+            Access-Control-Allow-Headers:
+              schema:
+                type: string
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: '{ "statusCode": 200 }'
+        responses:
+          default:
+            statusCode: '200'
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+    post:
+      summary: Query files by uploading an image
+      description: Find files with the same tags as the uploaded image
+      operationId: searchByUploadImage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+                  description: Base64 encoded image data
+              required:
+                - image
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  extracted_tags:
+                    type: object
+                    additionalProperties:
+                      type: integer
+                  links:
+                    type: array
+                    items:
+                      type: string
+                  count:
+                    type: integer
+        '400':
+          description: Invalid input or no tags extracted
+        '500':
+          description: Server error
+      x-amazon-apigateway-integration:
+        uri: arn:aws:apigateway:ap-southeast-2:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-southeast-2:766932388212:function:search-by-upload-image/invocations
+        passthroughBehavior: when_no_match
+        httpMethod: POST
+        type: aws_proxy
+        contentHandling: CONVERT_TO_BINARY
+      x-amazon-apigateway-cors:
+        allowOrigins:
+          - '*'  # For development. In production, specify exact origins
+        allowMethods:
+          - POST
+          - OPTIONS
+        allowHeaders:
+          - Content-Type
+          - X-Amz-Date
+          - Authorization
+          - X-Api-Key
+          - X-Amz-Security-Token
+        maxAge: 3600
+  
+  /search-by-tags:
+    options:
+      responses:
+        '200':
+          description: CORS support
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+            Access-Control-Allow-Methods:
+              schema:
+                type: string
+            Access-Control-Allow-Headers:
+              schema:
+                type: string
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: '{ "statusCode": 200 }'
+        responses:
+          default:
+            statusCode: '200'
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+    post:
+      summary: Query files by tags and counts
+      description: Find files matching ALL specified tags with their respective counts
+      operationId: queryByTagsAndCounts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties:
+                type: integer
+              example:
+                pigeon: 2
+                crow: 1
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  links:
+                    type: array
+                    items:
+                      type: string
+                  count:
+                    type: integer
+        '400':
+          description: Invalid input
+        '500':
+          description: Server error
+      x-amazon-apigateway-integration:
+        uri: arn:aws:apigateway:ap-southeast-2:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-southeast-2:766932388212:function:queries/invocations
+        passthroughBehavior: when_no_match
+        httpMethod: POST
+        type: aws_proxy
+      x-amazon-apigateway-cors:
+        allowOrigins:
+          - '*'  # For development. In production, specify exact origins
+        allowMethods:
+          - POST
+          - OPTIONS
+        allowHeaders:
+          - Content-Type
+          - X-Amz-Date
+          - Authorization
+          - X-Api-Key
+          - X-Amz-Security-Token
+        maxAge: 3600
+
+  /search-by-species:
+    options:
+      responses:
+        '200':
+          description: CORS support
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+            Access-Control-Allow-Methods:
+              schema:
+                type: string
+            Access-Control-Allow-Headers:
+              schema:
+                type: string
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: '{ "statusCode": 200 }'
+        responses:
+          default:
+            statusCode: '200'
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+    post:
+      summary: Query files by tags only (no count)
+      description: Find files matching ANY of the specified tags
+      operationId: queryByTagsOnly
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                species:
+                  type: array
+                  items:
+                    type: string
+                  example: ["pigeon", "crow"]
+              required:
+                - species
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  links:
+                    type: array
+                    items:
+                      type: string
+                  count:
+                    type: integer
+        '400':
+          description: Invalid input
+        '500':
+          description: Server error
+      x-amazon-apigateway-integration:
+        uri: arn:aws:apigateway:ap-southeast-2:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-southeast-2:766932388212:function:queries/invocations
+        passthroughBehavior: when_no_match
+        httpMethod: POST
+        type: aws_proxy
+      x-amazon-apigateway-cors:
+        allowOrigins:
+          - '*'  # For development. In production, specify exact origins
+        allowMethods:
+          - POST
+          - OPTIONS
+        allowHeaders:
+          - Content-Type
+          - X-Amz-Date
+          - Authorization
+          - X-Api-Key
+          - X-Amz-Security-Token
+        maxAge: 3600
+
+  /get-full-url:
+    options:
+      responses:
+        '200':
+          description: CORS support
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+            Access-Control-Allow-Methods:
+              schema:
+                type: string
+            Access-Control-Allow-Headers:
+              schema:
+                type: string
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: '{ "statusCode": 200 }'
+        responses:
+          default:
+            statusCode: '200'
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+    post:
+      summary: Query full-size image by thumbnail URL
+      description: Get the full-size image URL from a thumbnail URL
+      operationId: getFullSizeFromThumbnail
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - thumbnail_url
+              properties:
+                thumbnail_url:
+                  type: string
+                  example: https://bucket.s3.amazonaws.com/thumbnails/image.jpg
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  thumbnail_url:
+                    type: string
+                  image_url:
+                    type: string
+                  file_id:
+                    type: string
+        '400':
+          description: Invalid input
+        '404':
+          description: Thumbnail not found
+        '500':
+          description: Server error
+      x-amazon-apigateway-integration:
+        uri: arn:aws:apigateway:ap-southeast-2:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-southeast-2:766932388212:function:queries/invocations
+        passthroughBehavior: when_no_match
+        httpMethod: POST
+        type: aws_proxy
+      x-amazon-apigateway-cors:
+        allowOrigins:
+          - '*'  # For development. In production, specify exact origins
+        allowMethods:
+          - POST
+          - OPTIONS
+        allowHeaders:
+          - Content-Type
+          - X-Amz-Date
+          - Authorization
+          - X-Api-Key
+          - X-Amz-Security-Token
+        maxAge: 3600
+
+  /edit-tags:
+    options:
+      responses:
+        '200':
+          description: CORS support
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+            Access-Control-Allow-Methods:
+              schema:
+                type: string
+            Access-Control-Allow-Headers:
+              schema:
+                type: string
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: '{ "statusCode": 200 }'
+        responses:
+          default:
+            statusCode: '200'
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+    post:
+      summary: Add or remove tags
+      description: Update tags for a file
+      operationId: updateTags
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - url
+                - operation
+                - tags
+              properties:
+                url:
+                  type: array
+                  items:
+                    type: string
+                  example: ["https://bucket.s3.amazonaws.com/thumbnails/image1.jpg"]
+                operation:
+                  type: integer
+                  enum: [0, 1]
+                  description: 1 for add, 0 for remove
+                  example: 1
+                tags:
+                  type: array
+                  items:
+                    type: string
+                  example: ["crow,1", "pigeon,2"]
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  file_id:
+                    type: string
+                  results:
+                    type: array
+                    items:
+                      type: object
+        '400':
+          description: Invalid input
+        '500':
+          description: Server error
+      x-amazon-apigateway-integration:
+        uri: arn:aws:apigateway:ap-southeast-2:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-southeast-2:766932388212:function:queries/invocations
+        passthroughBehavior: when_no_match
+        httpMethod: POST
+        type: aws_proxy
+      x-amazon-apigateway-cors:
+        allowOrigins:
+          - '*'  # For development. In production, specify exact origins
+        allowMethods:
+          - POST
+          - OPTIONS
+        allowHeaders:
+          - Content-Type
+          - X-Amz-Date
+          - Authorization
+          - X-Api-Key
+          - X-Amz-Security-Token
+        maxAge: 3600
+
+  /delete-files:
+    options:
+      responses:
+        '200':
+          description: CORS support
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+            Access-Control-Allow-Methods:
+              schema:
+                type: string
+            Access-Control-Allow-Headers:
+              schema:
+                type: string
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: '{ "statusCode": 200 }'
+        responses:
+          default:
+            statusCode: '200'
+            responseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'POST,OPTIONS'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+    post:
+      summary: Delete files
+      description: Delete files and their associated tags
+      operationId: deleteFiles
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - url
+              properties:
+                url:
+                  type: array
+                  items:
+                    type: string
+                  example: ["https://bucket.s3.amazonaws.com/thumbnails/image1.jpg", "https://bucket.s3.amazonaws.com/thumbnails/image2.jpg"]
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: object
+                    additionalProperties:
+                      type: object
+                  total:
+                    type: integer
+                  successful:
+                    type: integer
+                  failed:
+                    type: integer
+        '400':
+          description: Invalid input
+        '500':
+          description: Server error
+      x-amazon-apigateway-integration:
+        uri: arn:aws:apigateway:ap-southeast-2:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-southeast-2:766932388212:function:queries/invocations
+        passthroughBehavior: when_no_match
+        httpMethod: POST
+        type: aws_proxy
+      x-amazon-apigateway-cors:
+        allowOrigins:
+          - '*'  # For development. In production, specify exact origins
+        allowMethods:
+          - POST
+          - OPTIONS
+        allowHeaders:
+          - Content-Type
+          - X-Amz-Date
+          - Authorization
+          - X-Api-Key
+          - X-Amz-Security-Token
+        maxAge: 3600
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: x-api-key
+      in: header

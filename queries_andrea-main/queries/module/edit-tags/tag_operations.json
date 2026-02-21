@@ -1,0 +1,139 @@
+{
+  "tests": [
+    {
+      "description": "Add tags to crows_1 (direct invocation)",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg",
+          "operation": 1,
+          "tags": ["Crow,3"]
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"results\":{\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\":{\"success\":true,\"file_id\":\"crows_1.jpg\",\"results\":[{\"tag\":\"Crow\",\"operation\":\"update\",\"old_count\":\"2\",\"new_count\":\"5\"}]}},\"all_success\":true}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Add tags to mix1 (API Gateway)",
+      "input": {
+        "body": {
+          "url": ["https://5225birdtags3-01.s3.amazonaws.com/originals/mix1.jpg"],
+          "operation": 1,
+          "tags": ["Pigeon,2"]
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"results\":{\"https://5225birdtags3-01.s3.amazonaws.com/originals/mix1.jpg\":{\"success\":true,\"file_id\":\"mix1.jpg\",\"results\":[{\"tag\":\"Pigeon\",\"operation\":\"update\",\"old_count\":\"1\",\"new_count\":\"3\"}]}},\"all_success\":true}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Update tag count for myna_1",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/myna_1.jpg",
+          "operation": 1,
+          "tags": ["Myna,2"]
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"results\":{\"https://5225birdtags3-01.s3.amazonaws.com/originals/myna_1.jpg\":{\"success\":true,\"file_id\":\"myna_1.jpg\",\"results\":[{\"tag\":\"Myna\",\"operation\":\"update\",\"old_count\":\"1\",\"new_count\":\"3\"}]}},\"all_success\":true}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Add new tag to kingfisher_1",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/kingfisher_1.jpg",
+          "operation": 1,
+          "tags": ["Bird,2"]
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"results\":{\"https://5225birdtags3-01.s3.amazonaws.com/originals/kingfisher_1.jpg\":{\"success\":true,\"file_id\":\"kingfisher_1.jpg\",\"results\":[{\"tag\":\"Bird\",\"operation\":\"add\",\"old_count\":\"0\",\"new_count\":\"2\"}]}},\"all_success\":true}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Remove tag from crows_1",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg",
+          "operation": 0,
+          "tags": ["Crow,1"]
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"results\":{\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\":{\"success\":true,\"file_id\":\"crows_1.jpg\",\"results\":[{\"tag\":\"Crow\",\"operation\":\"update\",\"old_count\":\"2\",\"new_count\":\"1\"}]}},\"all_success\":true}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Remove tag completely from mix1",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/mix1.jpg",
+          "operation": 0,
+          "tags": ["Myna,1"]
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"results\":{\"https://5225birdtags3-01.s3.amazonaws.com/originals/mix1.jpg\":{\"success\":true,\"file_id\":\"mix1.jpg\",\"results\":[{\"tag\":\"Myna\",\"operation\":\"delete\",\"old_count\":\"1\",\"new_count\":\"0\"}]}},\"all_success\":true}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Missing operation parameter",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg",
+          "tags": ["Crow,1"]
+        }
+      },
+      "expected": {
+        "statusCode": 400,
+        "body": "{\"results\":{\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\":{\"success\":false,\"error\":\"Missing required parameter: operation\"}},\"all_success\":false}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Invalid operation value",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg",
+          "operation": 2,
+          "tags": ["Crow,1"]
+        }
+      },
+      "expected": {
+        "statusCode": 400,
+        "body": "{\"results\":{\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\":{\"success\":false,\"error\":\"Invalid operation (must be 1 for add, 0 for remove)\"}},\"all_success\":false}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    }
+  ]
+}

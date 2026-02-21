@@ -1,0 +1,136 @@
+[2025-06-04 22:42:50]
+Traceback (most recent call last):
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 631, in analyze_file
+    chunks = get_raw_audio_from_file(fpath, offset, duration)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 517, in get_raw_audio_from_file
+    sig, rate = audio.open_audio_file(
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/audio.py", line 32, in open_audio_file
+    sig, rate = librosa.load(
+                ^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/.venv/lib/python3.11/site-packages/librosa/core/audio.py", line 193, in load
+    y = resample(y, orig_sr=sr_native, target_sr=sr, res_type=res_type)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/.venv/lib/python3.11/site-packages/librosa/core/audio.py", line 678, in resample
+    y_hat = resampy.resample(y, orig_sr, target_sr, filter=res_type, axis=axis)
+            ^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/.venv/lib/python3.11/site-packages/lazy_loader/__init__.py", line 117, in __getattr__
+    raise ModuleNotFoundError(
+ModuleNotFoundError: No module named 'resampy'
+
+This error is lazily reported, having originally occured in
+  File /Users/erikal/PycharmProjects/ Bird_detection_audio/.venv/lib/python3.11/site-packages/librosa/core/audio.py, line 33, in <module>
+
+----> resampy = lazy.load("resampy")
+
+[2025-06-04 22:47:55]
+Traceback (most recent call last):
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 631, in analyze_file
+    chunks = get_raw_audio_from_file(fpath, offset, duration)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 517, in get_raw_audio_from_file
+    sig, rate = audio.open_audio_file(
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/audio.py", line 32, in open_audio_file
+    sig, rate = librosa.load(
+                ^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/.venv/lib/python3.11/site-packages/librosa/core/audio.py", line 193, in load
+    y = resample(y, orig_sr=sr_native, target_sr=sr, res_type=res_type)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/.venv/lib/python3.11/site-packages/librosa/core/audio.py", line 678, in resample
+    y_hat = resampy.resample(y, orig_sr, target_sr, filter=res_type, axis=axis)
+            ^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/.venv/lib/python3.11/site-packages/lazy_loader/__init__.py", line 117, in __getattr__
+    raise ModuleNotFoundError(
+ModuleNotFoundError: No module named 'resampy'
+
+This error is lazily reported, having originally occured in
+  File /Users/erikal/PycharmProjects/ Bird_detection_audio/.venv/lib/python3.11/site-packages/librosa/core/audio.py, line 33, in <module>
+
+----> resampy = lazy.load("resampy")
+
+[2025-06-04 22:50:59]
+Traceback (most recent call last):
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 649, in analyze_file
+    p = predict(samples)
+        ^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 538, in predict
+    prediction = model.predict(data)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/model.py", line 1162, in predict
+    load_model()
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/model.py", line 520, in load_model
+    INTERPRETER = tflite.Interpreter(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/.venv/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py", line 464, in __init__
+    self._interpreter = _interpreter_wrapper.CreateWrapperFromFile(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Could not open '/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/checkpoints/V2.4/BirdNET_GLOBAL_6K_V2.4_Model_FP32.tflite'.
+
+[2025-06-04 22:51:53]
+Traceback (most recent call last):
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 660, in analyze_file
+    p_labels = [
+               ^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 660, in <listcomp>
+    p_labels = [
+               ^
+ValueError: zip() argument 2 is longer than argument 1
+
+[2025-06-04 22:53:39]
+Traceback (most recent call last):
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 660, in analyze_file
+    p_labels = [
+               ^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 660, in <listcomp>
+    p_labels = [
+               ^
+ValueError: zip() argument 2 is longer than argument 1
+
+[2025-06-04 22:55:42]
+Traceback (most recent call last):
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 663, in analyze_file
+    p_labels = [
+               ^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 663, in <listcomp>
+    p_labels = [
+               ^
+ValueError: zip() argument 2 is longer than argument 1
+
+[2025-06-05 10:53:11]
+Traceback (most recent call last):
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 665, in analyze_file
+    p_labels = [
+               ^
+  File "/Users/erikal/PycharmProjects/ Bird_detection_audio/birdnet_analyzer/analyze/utils.py", line 665, in <listcomp>
+    p_labels = [
+               ^
+ValueError: zip() argument 2 is longer than argument 1
+
+[2025-06-05 12:51:35]
+Traceback (most recent call last):
+  File "/Users/erikal/Documents/GitHub/bird_detection_audio_capet/birdnet_analyzer/analyze/utils.py", line 631, in analyze_file
+    chunks = get_raw_audio_from_file(fpath, offset, duration)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/Documents/GitHub/bird_detection_audio_capet/birdnet_analyzer/analyze/utils.py", line 517, in get_raw_audio_from_file
+    sig, rate = audio.open_audio_file(
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/Documents/GitHub/bird_detection_audio_capet/birdnet_analyzer/audio.py", line 32, in open_audio_file
+    sig, rate = librosa.load(
+                ^^^^^^^^^^^^^
+  File "/Users/erikal/Documents/GitHub/bird_detection_audio_capet/.venv/lib/python3.11/site-packages/librosa/core/audio.py", line 193, in load
+    y = resample(y, orig_sr=sr_native, target_sr=sr, res_type=res_type)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/erikal/Documents/GitHub/bird_detection_audio_capet/.venv/lib/python3.11/site-packages/librosa/core/audio.py", line 678, in resample
+    y_hat = resampy.resample(y, orig_sr, target_sr, filter=res_type, axis=axis)
+            ^^^^^^^^^^^^^^^^
+  File "/Users/erikal/Documents/GitHub/bird_detection_audio_capet/.venv/lib/python3.11/site-packages/lazy_loader/__init__.py", line 117, in __getattr__
+    raise ModuleNotFoundError(
+ModuleNotFoundError: No module named 'resampy'
+
+This error is lazily reported, having originally occured in
+  File /Users/erikal/Documents/GitHub/bird_detection_audio_capet/.venv/lib/python3.11/site-packages/librosa/core/audio.py, line 33, in <module>
+
+----> resampy = lazy.load("resampy")
+

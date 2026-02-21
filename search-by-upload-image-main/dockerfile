@@ -1,0 +1,16 @@
+FROM public.ecr.aws/lambda/python:3.11
+
+RUN yum install -y mesa-libGL
+
+# 拷贝依赖
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt \
+    --extra-index-url https://download.pytorch.org/whl/cpu
+
+# 拷贝代码
+COPY lambda_function.py .
+COPY model.pt .
+
+# Lambda handler entry point
+CMD [ "lambda_function.handler" ]

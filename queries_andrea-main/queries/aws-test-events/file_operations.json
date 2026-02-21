@@ -1,0 +1,77 @@
+{
+  "tests": [
+    {
+      "description": "Get full-size image for crows_1 from thumbnail",
+      "input": {
+        "body": {
+          "thumbnail_url": "https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_1_thumbnail.jpg"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_1_thumbnail.jpg\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\",\"file_id\":\"crows_1\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:08.496370\",\"tags\":[{\"tag\":\"crow\",\"count\":\"7\"}]}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Get full-size image for crows_2 from thumbnail",
+      "input": {
+        "body": {
+          "thumbnail_url": "https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_2_thumbnail.jpg"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_2_thumbnail.jpg\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_2.jpg\",\"file_id\":\"crows_2\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-05T10:36:40.483495\",\"tags\":[{\"tag\":\"crow\",\"count\":\"6\"}]}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Get full-size image for crows_3 from thumbnail",
+      "input": {
+        "body": {
+          "thumbnail_url": "https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_3_thumbnail.jpg"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_3_thumbnail.jpg\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_3.jpg\",\"file_id\":\"crows_3\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:06.675858\",\"tags\":[{\"tag\":\"corw\",\"count\":\"18\"}]}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Missing thumbnail URL",
+      "input": {
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[],\"count\":0}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Invalid thumbnail URL format",
+      "input": {
+        "body": {
+          "thumbnail_url": "invalid-url"
+        }
+      },
+      "expected": {
+        "statusCode": 404,
+        "body": "{\"error\":\"File with ID invalid-url not found\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    }
+  ]
+}

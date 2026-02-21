@@ -1,0 +1,59 @@
+{
+  "tests": [
+    {
+      "description": "Query by file with base64 encoded image (API Gateway)",
+      "input": {
+        "isBase64Encoded": true,
+        "body": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"extracted_tags\":{\"image\":1},\"links\":[],\"count\":0}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by file with data URL",
+      "input": {
+        "body": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"extracted_tags\":{\"image\":1},\"links\":[],\"count\":0}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by file with JSON body",
+      "input": {
+        "body": {
+          "file": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"extracted_tags\":{\"image\":1},\"links\":[],\"count\":0}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query with missing file data",
+      "input": {
+        "body": ""
+      },
+      "expected": {
+        "statusCode": 400,
+        "body": "{\"error\":\"File data is required\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    }
+  ]
+}

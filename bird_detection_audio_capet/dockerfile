@@ -1,0 +1,63 @@
+FROM public.ecr.aws/lambda/python:3.11
+
+
+# 安装基础依赖
+RUN yum install -y \
+    gcc \
+    gcc-c++ \
+    make \
+    autoconf \
+    automake \
+    libtool \
+    python3-devel \
+    mesa-libGL \
+    tar \
+    xz \
+    wget \
+    glibc-common \
+    && yum clean all
+
+# RUN apt-get install -y glibc-common
+# 安装 ffmpeg（静态版本）
+RUN curl -L https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o ffmpeg.tar.xz && \
+    tar -xf ffmpeg.tar.xz && \
+    cp ffmpeg-*-static/ffmpeg /usr/local/bin/ffmpeg && \
+    cp ffmpeg-*-static/ffprobe /usr/local/bin/ffprobe && \
+    chmod +x /usr/local/bin/ffmpeg /usr/local/bin/ffprobe && \
+    rm -rf ffmpeg.tar.xz ffmpeg-*-static
+
+RUN curl -L https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz -o libsndfile.tar.xz && \
+    tar -xf libsndfile.tar.xz && \
+    cd libsndfile-1.2.2 && \
+    ./configure --disable-dependency-tracking && \
+    make && \
+    make install && \
+    cd ..
+
+ENV LD_LIBRARY_PATH="/usr/local/lib:${LD_LIBRARY_PATH}"
+RUN mkdir -m 777 /tmp/NUMBA_CACHE_DIR /tmp/MPLCONFIGDIR
+ENV NUMBA_CACHE_DIR=/tmp/NUMBA_CACHE_DIR/
+ENV MPLCONFIGDIR=/tmp/MPLCONFIGDIR/
+# ENV NUMBA_DISABLE_CACHE=1
+# 拷贝并安装本地 wheel（numba, llvmlite, numpy）
+# COPY built_wheels/ /tmp/wheels/
+# RUN pip install --no-cache-dir --upgrade pip && \
+#     pip install --no-cache-dir /tmp/wheels/*.whl
+
+# 拷贝其他依赖
+COPY requirements.txt .
+RUN pip install --upgrade pip && pip install -r requirements.txt
+
+# 拷贝项目代码
+COPY birdnet_analyzer/ birdnet_analyzer/
+COPY lambda_function.py .
+
+# Lambda 函数入口
+CMD [ "lambda_function.handler" ]
+#
+# # 拷贝测试脚本和音频
+# COPY test.py .
+# COPY Corvus_brachyrhynchos_American_Crow.mp3 .
+# #
+# # # 设置默认命令来运行测试
+# CMD ["python3", "test.py"]

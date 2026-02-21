@@ -1,0 +1,10 @@
+boto3==1.26.137
+pytest==7.3.1
+pytest-cov==4.1.0
+moto==4.1.11
+
+
+pillow==9.5.0
+numpy==1.21.6
+opencv-python-headless==4.6.0.66
+pytesseract==0.3.10  # For OCR text extraction

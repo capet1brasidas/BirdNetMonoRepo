@@ -1,0 +1,344 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Metadata:
+    Generator: "former2"
+Description: ""
+Resources:
+    LambdaFunction:
+        Type: "AWS::Lambda::Function"
+        Properties:
+            Description: ""
+            FunctionName: "image_thumbnail"
+            Handler: "lambda_function.lambda_handler"
+            Architectures:
+              - "arm64"
+            Code:
+                S3Bucket: "awslambda-ap-se-2-tasks"
+                S3Key: "/snapshots/766932388212/image_thumbnail-3b4af9ae-2277-4dbd-afcb-9e88899ba342"
+                S3ObjectVersion: "2r8qkq1Fqo6lT5xxelOKShhdM1v908_P"
+            MemorySize: 1280
+            Role: !Sub "arn:aws:iam::766932388212:role/service-role/${LambdaFunction5}-role-48s975xz"
+            Runtime: "python3.11"
+            Timeout: 900
+            TracingConfig:
+                Mode: "PassThrough"
+            Layers:
+              - !Sub "arn:aws:lambda:${AWS::Region}:766932388212:layer:thumbnail_layer_arm64:1"
+            EphemeralStorage:
+                Size: 5120
+
+    LambdaFunction2:
+        Type: "AWS::Lambda::Function"
+        Properties:
+            Description: ""
+            FunctionName: "queries"
+            Handler: "lambda_function.lambda_handler"
+            Architectures:
+              - "x86_64"
+            Code:
+                S3Bucket: "awslambda-ap-se-2-tasks"
+                S3Key: "/snapshots/766932388212/queries-759a1137-751b-426d-8715-7abed5476343"
+                S3ObjectVersion: "DZ1_xdJEWE6NI6gdF.Xq6YZWfXbPPQrM"
+            MemorySize: 128
+            Role: "arn:aws:iam::766932388212:role/service-role/queries-role-c13c889x"
+            Runtime: "python3.9"
+            Timeout: 3
+            TracingConfig:
+                Mode: "PassThrough"
+            EphemeralStorage:
+                Size: 512
+
+    LambdaFunction3:
+        Type: "AWS::Lambda::Function"
+        Properties:
+            Description: ""
+            FunctionName: "upload_file"
+            Handler: "lambda_function.lambda_handler"
+            Architectures:
+              - "x86_64"
+            Code:
+                S3Bucket: "awslambda-ap-se-2-tasks"
+                S3Key: "/snapshots/766932388212/upload_file-0b32425e-cbab-47b5-bb83-3105ac2bc789"
+                S3ObjectVersion: "iV_ZXOZug53Y8MyxlQ78w.4nxznlZXma"
+            MemorySize: 1280
+            Role: !Sub "arn:aws:iam::766932388212:role/service-role/${LambdaFunction5}-role-48s975xz"
+            Runtime: "python3.9"
+            Timeout: 900
+            TracingConfig:
+                Mode: "PassThrough"
+            EphemeralStorage:
+                Size: 5117
+
+    LambdaFunction4:
+        Type: "AWS::Lambda::Function"
+        Properties:
+            Description: ""
+            FunctionName: "bird_detection_video"
+            Architectures:
+              - "x86_64"
+            Code:
+                ImageUri: !Sub "766932388212.dkr.ecr.${AWS::Region}.amazonaws.com/bird_detection_video@sha256:3cf57eb66cb4c4d91acb68792ef608e82c9ef41d8a3a7803a5c916bfefb14e61"
+            MemorySize: 1280
+            Role: !Sub "arn:aws:iam::766932388212:role/service-role/${LambdaFunction5}-role-48s975xz"
+            Timeout: 900
+            TracingConfig:
+                Mode: "PassThrough"
+            EphemeralStorage:
+                Size: 5117
+
+    LambdaFunction5:
+        Type: "AWS::Lambda::Function"
+        Properties:
+            Description: ""
+            FunctionName: "bird_detection_image"
+            Architectures:
+              - "x86_64"
+            Code:
+                ImageUri: !Sub "766932388212.dkr.ecr.${AWS::Region}.amazonaws.com/bird_detection_image@sha256:faf48073c627c374e6333000b5a08ad8613dbb26333b5ec7e0c829346bb26126"
+            MemorySize: 1280
+            Role: "arn:aws:iam::766932388212:role/service-role/bird_detection_image-role-48s975xz"
+            Timeout: 900
+            TracingConfig:
+                Mode: "PassThrough"
+            EphemeralStorage:
+                Size: 5120
+
+    LambdaFunction6:
+        Type: "AWS::Lambda::Function"
+        Properties:
+            Description: ""
+            FunctionName: "search-by-upload-image"
+            Architectures:
+              - "x86_64"
+            Code:
+                ImageUri: !Sub "766932388212.dkr.ecr.${AWS::Region}.amazonaws.com/search-by-upload@sha256:e91dc6ff2c8aec213f931a891221b7b2349b454209bb839263c658b2bfc6106e"
+            MemorySize: 1280
+            Role: !Sub "arn:aws:iam::766932388212:role/service-role/${LambdaFunction5}-role-48s975xz"
+            Timeout: 900
+            TracingConfig:
+                Mode: "PassThrough"
+            EphemeralStorage:
+                Size: 5120
+
+    LambdaFunction7:
+        Type: "AWS::Lambda::Function"
+        Properties:
+            Description: ""
+            FunctionName: "Imageanalysis"
+            Handler: "lambda_function.lambda_handler"
+            Architectures:
+              - "x86_64"
+            Code:
+                S3Bucket: "awslambda-ap-se-2-tasks"
+                S3Key: "/snapshots/766932388212/Imageanalysis-796fddc2-f007-48e5-bd61-f9bbcce6a1ff"
+                S3ObjectVersion: "ayefAKC7uVR51s1JFYoGXnixEHmniCgD"
+            MemorySize: 1280
+            Role: "arn:aws:iam::766932388212:role/service-role/Imageanalysis-role-3zvmwzu0"
+            Runtime: "python3.9"
+            Timeout: 900
+            TracingConfig:
+                Mode: "PassThrough"
+            Layers:
+              - !Sub "arn:aws:lambda:${AWS::Region}:766932388212:layer:pillow:3"
+            EphemeralStorage:
+                Size: 5120
+
+    LambdaFunction8:
+        Type: "AWS::Lambda::Function"
+        Properties:
+            Description: ""
+            FunctionName: "bird_detection_audio"
+            Architectures:
+              - "x86_64"
+            Code:
+                ImageUri: !Sub "766932388212.dkr.ecr.${AWS::Region}.amazonaws.com/bird_detection_audio@sha256:181d29a0a4b0afe640a478c3cb3edc137e9c232863e424efbba97fbe46272151"
+            MemorySize: 1280
+            Role: !Sub "arn:aws:iam::766932388212:role/service-role/${LambdaFunction5}-role-48s975xz"
+            Timeout: 900
+            TracingConfig:
+                Mode: "PassThrough"
+            EphemeralStorage:
+                Size: 5120
+
+    ECRRepository:
+        Type: "AWS::ECR::Repository"
+        Properties:
+            RepositoryName: !Ref LambdaFunction5
+            LifecyclePolicy:
+                RegistryId: "766932388212"
+
+    ECRRepository2:
+        Type: "AWS::ECR::Repository"
+        Properties:
+            RepositoryName: !Ref LambdaFunction4
+            LifecyclePolicy:
+                RegistryId: "766932388212"
+
+    ECRRepository3:
+        Type: "AWS::ECR::Repository"
+        Properties:
+            RepositoryName: !Ref LambdaFunction8
+            LifecyclePolicy:
+                RegistryId: "766932388212"
+
+    ECRRepository4:
+        Type: "AWS::ECR::Repository"
+        Properties:
+            RepositoryName: "search-by-upload"
+            LifecyclePolicy:
+                RegistryId: "766932388212"
+
+    DynamoDBTable:
+        Type: "AWS::DynamoDB::Table"
+        Properties:
+            AttributeDefinitions:
+              -
+                AttributeName: "file_id"
+                AttributeType: "S"
+              -
+                AttributeName: "image_url"
+                AttributeType: "S"
+            BillingMode: "PAY_PER_REQUEST"
+            TableName: "birdtag-medias"
+            KeySchema:
+              -
+                AttributeName: "file_id"
+                KeyType: "HASH"
+              -
+                AttributeName: "image_url"
+                KeyType: "RANGE"
+
+    DynamoDBTable2:
+        Type: "AWS::DynamoDB::Table"
+        Properties:
+            AttributeDefinitions:
+              -
+                AttributeName: "file_id"
+                AttributeType: "S"
+              -
+                AttributeName: "tag"
+                AttributeType: "S"
+            BillingMode: "PAY_PER_REQUEST"
+            TableName: "birdtag-tags"
+            KeySchema:
+              -
+                AttributeName: "file_id"
+                KeyType: "HASH"
+              -
+                AttributeName: "tag"
+                KeyType: "RANGE"
+
+    ApiGatewayRestApi:
+        Type: "AWS::ApiGateway::RestApi"
+        Properties:
+            Name: "capet_api_image_search"
+            ApiKeySourceType: "HEADER"
+            EndpointConfiguration:
+                Types:
+                  - "REGIONAL"
+
+    ApiGatewayRestApi2:
+        Type: "AWS::ApiGateway::RestApi"
+        Properties:
+            Name: "Media Query API"
+            Description: "API for querying and managing media files with tags"
+            ApiKeySourceType: "HEADER"
+            EndpointConfiguration:
+                Types:
+                  - "REGIONAL"
+
+    ApiGatewayRestApi3:
+        Type: "AWS::ApiGateway::RestApi"
+        Properties:
+            Name: !Ref LambdaFunction3
+            ApiKeySourceType: "HEADER"
+            EndpointConfiguration:
+                Types:
+                  - "REGIONAL"
+
+    S3Bucket:
+        Type: "AWS::S3::Bucket"
+        Properties:
+            BucketName: "5225birdtags3-01"
+            Tags:
+              -
+                Key: "5225birdtag"
+                Value: "1"
+            BucketEncryption:
+                ServerSideEncryptionConfiguration:
+                  -
+                    ServerSideEncryptionByDefault:
+                        SSEAlgorithm: "AES256"
+                    BucketKeyEnabled: true
+            CorsConfiguration:
+                CorsRules:
+                  -
+                    AllowedHeaders:
+                      - "*"
+                    AllowedMethods:
+                      - "PUT"
+                      - "POST"
+                      - "DELETE"
+                    AllowedOrigins:
+                      - "http://localhost:8080"
+                      - "*"
+            NotificationConfiguration:
+                TopicConfigurations:
+                  -
+                    Event: "s3:ObjectCreated:*"
+                    Filter:
+                        S3Key:
+                            Rules:
+                              -
+                                Name: "Prefix"
+                                Value: "originals/"
+                              -
+                                Name: "Suffix"
+                                Value: ".jpg"
+                    Topic: !Ref SNSTopic2
+                LambdaConfigurations:
+                  -
+                    Event: "s3:ObjectCreated:*"
+                    Filter:
+                        S3Key:
+                            Rules:
+                              -
+                                Name: "Prefix"
+                                Value: "originals/"
+                              -
+                                Name: "Suffix"
+                                Value: ".mp4"
+                    Function: !GetAtt LambdaFunction4.Arn
+                  -
+                    Event: "s3:ObjectCreated:*"
+                    Filter:
+                        S3Key:
+                            Rules:
+                              -
+                                Name: "Prefix"
+                                Value: "originals/"
+                              -
+                                Name: "Suffix"
+                                Value: ".wav"
+                    Function: !GetAtt LambdaFunction8.Arn
+            OwnershipControls:
+                Rules:
+                  -
+                    ObjectOwnership: "BucketOwnerEnforced"
+            PublicAccessBlockConfiguration:
+                BlockPublicAcls: false
+                BlockPublicPolicy: false
+                IgnorePublicAcls: false
+                RestrictPublicBuckets: false
+
+    SNSTopic:
+        Type: "AWS::SNS::Topic"
+        Properties:
+            DisplayName: ""
+            TopicName: "crow_detection"
+
+    SNSTopic2:
+        Type: "AWS::SNS::Topic"
+        Properties:
+            DisplayName: ""
+            TopicName: "s3_upload_image"
+

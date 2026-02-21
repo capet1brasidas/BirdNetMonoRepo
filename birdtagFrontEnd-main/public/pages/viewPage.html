@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BirdTag</title>
+  <!-- AWS Cognito SDK -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/amazon-cognito-identity-js/6.3.12/amazon-cognito-identity.min.js"></script>
+  <script src="../scripts/auth.js?v=5"></script>
+    <script>
+        requireLogin(); // forces redirect if not logged in
+    </script>
+  <link rel="stylesheet" href="../styles/style.css?v=5" />
+  <script src="../scripts/viewPageScript.js?v=5" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="navbar section-content">
+      <a href="homePage.html" class="nav-logo">
+        <img src="../images/logo2.png" alt="Logo" class="logo-image" />
+        <h2 class="logo-text">BirdTag</h2>
+      </a>
+      <ul class="nav-menu">
+        <li class="nav-item">
+                    <a href="homePage.html" class="nav-link">Home</a>
+                </li>
+        <li class="nav-item"><a href="viewPage.html" class="nav-link active">View</a></li>
+        <li class="nav-item"><a href="searchPage.html" class="nav-link">Search</a></li>
+        <li class="nav-item"><a href="managePage.html" class="nav-link">Manage</a></li>
+      </ul>
+
+      <div class="auth-section">
+                <span class="welcome-message">Welcome, Bird Detectors from FIT5225 Teaching Team!!!</span>
+                <a href="https://ap-southeast-2vbh9yejbl.auth.ap-southeast-2.amazoncognito.com/login?client_id=6s2r7m3sr0i0m35n9lqaf7ne2l&response_type=code&scope=email+openid+phone&redirect_uri=https%3A%2F%2F5225birdtags3-01.s3.ap-southeast-2.amazonaws.com%2Fstatic_frontend%2FbirdtagFrontEnd%2Fpublic2%2Fpages%2FhomePage.html">
+                    <button class="auth-btn logout">Logout</button>
+                </a>
+            </div>
+    </nav>
+  </header>
+
+  <main class="viewPage_container">
+    <!-- <div class="overlay"></div> -->
+    <h1>All Uploaded Files</h1>
+
+    <!-- Filter Controls -->
+    <div class="filter-controls">
+      <button class="filter-btn" data-type="all">All</button>
+      <button class="filter-btn" data-type="image">Images</button>
+      <button class="filter-btn" data-type="video">Videos</button>
+      <button class="filter-btn" data-type="audio">Audio</button>
+    </div>
+
+    <!-- Results Container -->
+    <div id="view-results" class="file-grid"></div>
+  </main>
+</body>
+</html>

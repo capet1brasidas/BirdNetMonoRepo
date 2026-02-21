@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BirdTag</title>
+    <!-- AWS Cognito SDK -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/amazon-cognito-identity-js/6.3.12/amazon-cognito-identity.min.js"></script>
+    <script src="../scripts/auth.js?v=5"></script>
+    <script>
+        requireLogin(); // forces redirect if not logged in
+    </script>
+    <script src="../scripts/searchPageScript.js?v=5"></script>
+    <link rel="stylesheet" href="../styles/style.css?v=5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <!-- Header/Navbar-->
+    <header>
+        <nav class="navbar section-content">
+            <a href="homePage.html" class="nav-logo">
+                <img src="../images/logo2.png" alt="Logo" class="logo-image"/>
+                <h2 class="logo-text">BirdTag</h2>
+            </a>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="homePage.html" class="nav-link">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="viewPage.html" class="nav-link">View</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="searchPage.html" class="nav-link">Search</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="managePage.html" class="nav-link">Manage</a>
+                </li>
+            </ul>
+
+            <div class="auth-section">
+                <span class="welcome-message">Welcome, Bird Detectors from FIT5225 Teaching Team!!!</span>
+                <a href="https://ap-southeast-2vbh9yejbl.auth.ap-southeast-2.amazoncognito.com/login?client_id=6s2r7m3sr0i0m35n9lqaf7ne2l&response_type=code&scope=email+openid+phone&redirect_uri=https%3A%2F%2F5225birdtags3-01.s3.ap-southeast-2.amazonaws.com%2Fstatic_frontend%2FbirdtagFrontEnd%2Fpublic2%2Fpages%2FhomePage.html">
+                    <button class="auth-btn logout">Logout</button>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="searchPage_container">
+        <!-- <div class="overlay"></div> -->
+
+        <!-- Search Tabs-->
+        <div class="tabs">
+            
+            <button class="tab active" data-target="tags-tab">
+                <i class="fa fa-search"></i> Tags
+            </button>
+
+            <button class="tab" data-target="species-tab">
+                <i class="fa fa-search"></i> Bird Species
+            </button>
+
+            <button class="tab" data-target="url-tab">
+                <i class="fa fa-search"></i> File URL
+            </button>
+
+            <button class="tab" data-target="file-tab">
+                <i class="fa fa-search"></i> Uploaded Files
+            </button>
+        </div>
+
+        <!-- Tags Query Form -->
+        <section class="tab-content active" id="tags-tab">
+            <h1>Search by Tags</h1>
+            
+             <div id="tag-fields" class="additional-fields">
+                <div class="dynamic-fields-container">
+                    <div class="input-group">
+                        <input type="text" placeholder="Species (e.g., Crow)" required />
+                        <input type="number" placeholder="Count (e.g., 2)" min="1" value="1" required />
+                        <button class="remove-field">Remove</button>
+                    </div>
+                </div>
+                <input type="button" value="+ add more fields" id="add-tags" />
+            </div>
+
+            <button class="upload-btn" id="search-btn">Search</button>
+            
+            <div id="results"></div>
+        </section>
+
+        <!-- Bird Species Query Form-->
+        <section class="tab-content" id="species-tab">
+            <h1>Search by Bird Species</h1>
+            
+            <div id="species-fields" class="additional-fields">
+                <div class="dynamic-fields-container">
+                    <div class="input-group">
+                        <input type="text" id="species-name-input" placeholder="Enter bird species name" />
+                        <button class="remove-field">Remove</button>
+                    </div>
+                </div>
+                <input type='button' value='+ add more fields' id='add-species' />
+            </div>
+
+            <button class="upload-btn" id="species-search-btn">Search</button>
+
+            <div id="species-results" style="margin-top: 2rem;"></div>
+        </section>
+
+        <!-- URL Search Tab -->
+        <section id="url-tab" class="tab-content">
+            <h1>Search by Thumbnail URL</h1>
+            <p>Enter the URL of a thumbnail to find the original file:</p>
+            
+            <div class="input-group">
+                <input type="url" id="url-input" placeholder="https://URL" />
+            </div>
+            
+            <button class="upload-btn" id="url-search-btn">Find Original File</button>
+            
+            <div id="url-results" style="margin-top: 2rem;"></div>
+        </section>
+
+        <!-- File Upload Search Tab -->
+        <section id="file-tab" class="tab-content">
+            <h1>Search by File Upload</h1>
+            <p>Upload a file to find similar files with matching bird species:</p>
+            
+            <div class="upload-area" id="file-drop-zone">
+                <div class="upload-icon">📁</div>
+                <p><strong>Click to upload</strong> or drag and drop your file here</p>
+                <input type="file" id="file-upload-input" accept="image/*,audio/*,video/*" hidden />
+                <p class="supported-formats">Supports: JPG</p>
+            </div>
+            
+            <button class="upload-btn" id="file-search-btn" style="margin-top: 1rem;" disabled>Search Similar Files</button>
+            
+            <div id="file-results" style="margin-top: 2rem;"></div>
+        </section>
+    </main>
+
+    <!-- <script>
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+
+            tab.classList.add('active');
+            const targetId = tab.getAttribute('data-target');
+            document.getElementById(targetId).classList.add('active');
+            
+        });
+        });
+    </script> -->
+</body>
+</html>

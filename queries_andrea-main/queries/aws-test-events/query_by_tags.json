@@ -1,0 +1,164 @@
+{
+  "tests": [
+    {
+      "description": "Query by tag with incorrect count - return nothing",
+      "input": {
+        "body": {
+          "aaa": 99
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[],\"count\":0,\"not_found\":\"aaa\",\"message\":\"Tag 'aaa' with count 99 not found\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by tag with incorrect tag - return nothing",
+      "input": {
+        "body": {
+          "asdf": 2
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[],\"count\":0,\"not_found\":\"asdf\",\"message\":\"Tag 'asdf' with count 2 not found\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by tag with incorrect count & tag - return nothing",
+      "input": {
+        "body": {
+          "aada": 99
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[],\"count\":0,\"not_found\":\"aada\",\"message\":\"Tag 'aada' with count 99 not found\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by correct tag & count (should return crows_1)",
+      "input": {
+        "body": {
+          "Peacock": 1
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[{\"file_id\":\"crows_3\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_3.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_3_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:06.675858\"}],\"count\":1,\"tag\":\"corw\",\"count_required\":27}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by tags and counts one correct one in - nothing",
+      "input": {
+        "body": {
+          "bbb": 4,
+          "corw": 18
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[{\"file_id\":\"crows_1\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_1_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:08.496370\"},{\"file_id\":\"crows_3\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_3.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_3_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:06.675858\"}],\"count\":2,\"tags\":{\"bbb\":2,\"corw\":18}}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by tags and counts-nothing",
+      "input": {
+        "body": {
+          "bbb": 2,
+          "cccc": 1
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[{\"file_id\":\"crows_1\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_1_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:08.496370\"},{\"file_id\":\"crows_3\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_3.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_3_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:06.675858\"}],\"count\":2,\"tags\":{\"bbb\":2,\"cccc\":1}}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by tags and counts-lnoy3",
+      "input": {
+        "body": {
+          "Pigeon": 4,
+          "Crow": 4
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[{\"file_id\":\"crows_1\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_1_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:08.496370\"},{\"file_id\":\"crows_3\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_3.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_3_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:06.675858\"}],\"count\":2,\"tags\":{\"bbb\":2,\"cccc\":1}}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by tags only correct tags (list format) - only3",
+      "input": {
+        "body": ["aaa", "corw"]
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[{\"file_id\":\"crows_1\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_1_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:08.496370\"},{\"file_id\":\"crows_2\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_2.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_2_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-05T10:36:40.483495\"},{\"file_id\":\"crows_3\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_3.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_3_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:06.675858\"}],\"count\":3,\"tags\":[\"crow\",\"corw\"]}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by incorrect tags ont correct one wrong - 2ONLY",
+      "input": {
+        "body": ["vvv", "cccc"]
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[],\"count\":0,\"not_found\":[\"vvv\",\"uuu\"],\"message\":\"Tags vvv, uuu not found\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by incorrect tags - nothing",
+      "input": {
+        "body": ["vvv", "uuu"]
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[],\"count\":0,\"not_found\":[\"vvv\",\"uuu\"],\"message\":\"Tags vvv, uuu not found\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Query by single tag 'crow' - only2",
+      "input": {
+        "body": ["cccc"]
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": "{\"links\":[{\"file_id\":\"crows_1\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_1_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-06T04:27:08.496370\"},{\"file_id\":\"crows_2\",\"image_url\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_2.jpg\",\"thumbnail_url\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_2_thumbnail.jpg\",\"media_type\":\"image/jpeg\",\"upload_time\":\"2025-06-05T10:36:40.483495\"}],\"count\":2,\"tag\":\"cccc\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    }
+  ]
+}

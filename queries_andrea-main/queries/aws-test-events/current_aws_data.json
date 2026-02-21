@@ -1,0 +1,181 @@
+{
+  "dynamodb": {
+    "media_table": [
+      {
+        "upload_by": "system",
+        "media_type": "audio/wav",
+        "image_url": "https://5225birdtags3-01.s3.amazonaws.com/originals/Rainbow_Lorikeet.wav",
+        "thumbnail_url": "",
+        "upload_time": "2025-06-08T05:10:47.707889",
+        "file_id": "Rainbow_Lorikeet.wav"
+      },
+      {
+        "upload_by": "system",
+        "media_type": "video/mp4",
+        "image_url": "https://5225birdtags3-01.s3.amazonaws.com/originals/crows.mp4",
+        "thumbnail_url": "",
+        "upload_time": "2025-06-08T05:10:31.165693",
+        "file_id": "crows.mp4"
+      },
+      {
+        "upload_by": "system",
+        "media_type": "image/jpeg",
+        "image_url": "https://5225birdtags3-01.s3.amazonaws.com/originals/mix1.jpg",
+        "thumbnail_url": "https://5225birdtags3-01.s3.amazonaws.com/thumbnails/mix1_thumbnail.jpg",
+        "upload_time": "2025-06-08T05:43:35.024120",
+        "file_id": "mix1.jpg"
+      },
+      {
+        "upload_by": "system",
+        "media_type": "audio/wav",
+        "image_url": "https://5225birdtags3-01.s3.amazonaws.com/originals/Corvus_brachyrhynchos_American_Crow.wav",
+        "thumbnail_url": "",
+        "upload_time": "2025-06-08T05:10:52.282518",
+        "file_id": "Corvus_brachyrhynchos_American_Crow.wav"
+      }
+    ],
+    "tags_table": [
+      {
+        "count": "1",
+        "file_id": "Rainbow_Lorikeet.wav",
+        "tag": "Trichoglossus moluccanus_Rainbow Lorikeet"
+      },
+      {
+        "count": "4",
+        "file_id": "crows_1.jpg",
+        "tag": "Crow"
+      },
+      {
+        "count": "4",
+        "file_id": "crows.mp4",
+        "tag": "Crow"
+      },
+      {
+        "count": "4",
+        "file_id": "crows.mp4",
+        "tag": "Pigeon"
+      },
+      {
+        "count": "1",
+        "file_id": "mix1.jpg",
+        "tag": "Crow"
+      },
+      {
+        "count": "1",
+        "file_id": "mix1.jpg",
+        "tag": "Kingfisher"
+      },
+      {
+        "count": "1",
+        "file_id": "mix1.jpg",
+        "tag": "Peacock"
+      },
+      {
+        "count": "5",
+        "file_id": "mix1.jpg",
+        "tag": "Pigeon"
+      },
+      {
+        "count": "5",
+        "file_id": "myna_1.jpg",
+        "tag": "Myna"
+      },
+      {
+        "count": "1",
+        "file_id": "Corvus_brachyrhynchos_American_Crow.wav",
+        "tag": "Corvus brachyrhynchos_American Crow"
+      },
+      {
+        "count": "4",
+        "file_id": "kingfisher_1.jpg",
+        "tag": "Bird"
+      },
+      {
+        "count": "1",
+        "file_id": "kingfisher_1.jpg",
+        "tag": "Kingfisher"
+      }
+    ]
+  },
+  "s3": {
+    "originals": [
+      "",
+      "Corcorax_melanorhamphos_White-winged_Chough.wav",
+      "Corvus_brachyrhynchos_American_Crow.wav",
+      "Rainbow_Lorikeet.wav",
+      "crows.mp4",
+      "crows_1.jpg",
+      "crows_2.jpg",
+      "crows_3.jpg",
+      "crows_4.jpg",
+      "kingfisher.mp4",
+      "kingfisher_1.jpg",
+      "kingfisher_3.jpg",
+      "logo.png",
+      "mix1.jpg",
+      "myna_1.jpg",
+      "myna_2.jpg",
+      "myna_3.jpg",
+      "owl_2.jpg",
+      "owl_3.jpg",
+      "peacocks_1.jpg",
+      "peacocks_3.jpg",
+      "test.txt"
+    ],
+    "thumbnails": [
+      "",
+      "crows_1_thumbnail.jpg",
+      "crows_2_thumbnail.jpg",
+      "crows_3_thumbnail.jpg",
+      "crows_4_thumbnail.jpg",
+      "kingfisher_1_thumbnail.jpg",
+      "kingfisher_3_thumbnail.jpg",
+      "mix1_thumbnail.jpg",
+      "myna_1_thumbnail.jpg",
+      "myna_2_thumbnail.jpg",
+      "myna_3_thumbnail.jpg",
+      "owl_2_thumbnail.jpg",
+      "owl_3_thumbnail.jpg",
+      "peacocks_1_thumbnail.jpg",
+      "peacocks_3_thumbnail.jpg"
+    ],
+    "tageds": [
+      "",
+      "crows_1.jpg_tagged.jpg",
+      "crows_2.jpg_tagged.jpg",
+      "crows_3.jpg_tagged.jpg",
+      "crows_4.jpg_tagged.jpg",
+      "kingfisher_1.jpg_tagged.jpg",
+      "kingfisher_3.jpg_tagged.jpg",
+      "mix1.jpg_tagged.jpg",
+      "myna_1.jpg_tagged.jpg",
+      "myna_2.jpg_tagged.jpg",
+      "myna_3.jpg_tagged.jpg",
+      "owl_2.jpg_tagged.jpg",
+      "owl_3.jpg_tagged.jpg",
+      "peacocks_1.jpg_tagged.jpg",
+      "peacocks_3.jpg_tagged.jpg"
+    ],
+    "other": [
+      "layer_pillow.zip",
+      "other-resources/",
+      "other-resources/lambda-thumbnail.zip",
+      "other-resources/lambda_tflite_layer.zip",
+      "other-resources/numpy.zip",
+      "other-resources/opencv.zip",
+      "other-resources/pillow.zip",
+      "tagged_videos/crows_tagged_20250607_065004.mp4",
+      "tagged_videos/crows_tagged_20250608_035037.mp4",
+      "tagged_videos/crows_tagged_20250608_035123.mp4",
+      "tagged_videos/crows_tagged_20250608_040614.mp4",
+      "tagged_videos/crows_tagged_20250608_040930.mp4",
+      "tagged_videos/crows_tagged_20250608_045917.mp4",
+      "tagged_videos/crows_tagged_20250608_051035.mp4",
+      "tagged_videos/crows_tagged_20250608_051036.mp4",
+      "tagged_videos/kingfisher_tagged_20250608_033550.mp4",
+      "tagged_videos/kingfisher_tagged_20250608_034559.mp4",
+      "tagged_videos/kingfisher_tagged_20250608_035734.mp4",
+      "tagged_videos/kingfisher_tagged_20250608_041140.mp4"
+    ]
+  }
+}

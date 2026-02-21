@@ -1,0 +1,624 @@
+{
+  "tests": [
+    {
+      "description": "Delete single file crows_1 (complete verification)",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg"
+        }
+      },
+      "verification": {
+        "pre_deletion": [
+          {
+            "description": "Verify file exists in S3 before deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key originals/crows_1.jpg",
+            "expected_status": 0
+          },
+          {
+            "description": "Verify thumbnail exists in S3 before deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key thumbnails/crows_1_thumbnail.jpg",
+            "expected_status": 0
+          },
+          {
+            "description": "Verify file exists in DynamoDB before deletion",
+            "command": "aws dynamodb get-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"crows_1\"}}'",
+            "expected_status": 0,
+            "expected_item": true
+          },
+          {
+            "description": "Verify file has tags in DynamoDB before deletion",
+            "command": "aws dynamodb query --table-name birdtag-tags --key-condition-expression 'file_id = :fid' --expression-attribute-values '{\":fid\":{\"S\":\"crows_1\"}}'",
+            "expected_status": 0,
+            "expected_count": 1
+          }
+        ],
+        "post_deletion": [
+          {
+            "description": "Verify file removed from S3 after deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key originals/crows_1.jpg",
+            "expected_status": 1,
+            "expected_error": "Not Found"
+          },
+          {
+            "description": "Verify thumbnail removed from S3 after deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key thumbnails/crows_1_thumbnail.jpg",
+            "expected_status": 1,
+            "expected_error": "Not Found"
+          },
+          {
+            "description": "Verify file metadata removed from DynamoDB after deletion",
+            "command": "aws dynamodb get-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"crows_1\"}}'",
+            "expected_status": 0,
+            "expected_item": false
+          },
+          {
+            "description": "Verify file tags removed from DynamoDB after deletion",
+            "command": "aws dynamodb query --table-name birdtag-tags --key-condition-expression 'file_id = :fid' --expression-attribute-values '{\":fid\":{\"S\":\"crows_1\"}}'",
+            "expected_status": 0,
+            "expected_count": 0
+          }
+        ]
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": {
+          "results": {
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg": {
+              "success": true,
+              "file_id": "crows_1",
+              "s3_results": {
+                "original": true,
+                "thumbnail": true,
+                "tagged": false
+              },
+              "tags_deleted": [
+                {
+                  "tag": "crow",
+                  "deleted": true
+                }
+              ],
+              "file_entry_deleted": true
+            }
+          },
+          "total": 1,
+          "successful": 1,
+          "failed": 0
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Delete multiple files (crows_2, crows_3) with verification",
+      "input": {
+        "body": {
+          "url": [
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_2.jpg",
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_3.jpg"
+          ]
+        }
+      },
+      "verification": {
+        "pre_deletion": [
+          {
+            "description": "Verify crows_2 exists in S3 before deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key originals/crows_2.jpg",
+            "expected_status": 0
+          },
+          {
+            "description": "Verify crows_3 exists in S3 before deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key originals/crows_3.jpg",
+            "expected_status": 0
+          },
+          {
+            "description": "Verify crows_2 exists in DynamoDB before deletion",
+            "command": "aws dynamodb get-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"crows_2\"}}'",
+            "expected_status": 0,
+            "expected_item": true
+          },
+          {
+            "description": "Verify crows_3 exists in DynamoDB before deletion",
+            "command": "aws dynamodb get-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"crows_3\"}}'",
+            "expected_status": 0,
+            "expected_item": true
+          }
+        ],
+        "post_deletion": [
+          {
+            "description": "Verify crows_2 removed from S3 after deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key originals/crows_2.jpg",
+            "expected_status": 1,
+            "expected_error": "Not Found"
+          },
+          {
+            "description": "Verify crows_3 removed from S3 after deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key originals/crows_3.jpg",
+            "expected_status": 1,
+            "expected_error": "Not Found"
+          },
+          {
+            "description": "Verify crows_2 metadata removed from DynamoDB after deletion",
+            "command": "aws dynamodb get-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"crows_2\"}}'",
+            "expected_status": 0,
+            "expected_item": false
+          },
+          {
+            "description": "Verify crows_3 metadata removed from DynamoDB after deletion",
+            "command": "aws dynamodb get-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"crows_3\"}}'",
+            "expected_status": 0,
+            "expected_item": false
+          },
+          {
+            "description": "Verify crows_2 tags removed from DynamoDB after deletion",
+            "command": "aws dynamodb query --table-name birdtag-tags --key-condition-expression 'file_id = :fid' --expression-attribute-values '{\":fid\":{\"S\":\"crows_2\"}}'",
+            "expected_status": 0,
+            "expected_count": 0
+          },
+          {
+            "description": "Verify crows_3 tags removed from DynamoDB after deletion",
+            "command": "aws dynamodb query --table-name birdtag-tags --key-condition-expression 'file_id = :fid' --expression-attribute-values '{\":fid\":{\"S\":\"crows_3\"}}'",
+            "expected_status": 0,
+            "expected_count": 0
+          }
+        ]
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": {
+          "results": {
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_2.jpg": {
+              "success": true,
+              "file_id": "crows_2",
+              "s3_results": {
+                "original": true,
+                "thumbnail": true,
+                "tagged": false
+              },
+              "tags_deleted": [
+                {
+                  "tag": "crow",
+                  "deleted": true
+                }
+              ],
+              "file_entry_deleted": true
+            },
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_3.jpg": {
+              "success": true,
+              "file_id": "crows_3",
+              "s3_results": {
+                "original": true,
+                "thumbnail": true,
+                "tagged": false
+              },
+              "tags_deleted": [
+                {
+                  "tag": "corw",
+                  "deleted": true
+                }
+              ],
+              "file_entry_deleted": true
+            }
+          },
+          "total": 2,
+          "successful": 2,
+          "failed": 0
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Delete non-existent file with improved error format",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/nonexistent.jpg"
+        }
+      },
+      "verification": {
+        "pre_deletion": [
+          {
+            "description": "Verify file does not exist in S3 before deletion attempt",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key originals/nonexistent.jpg",
+            "expected_status": 1,
+            "expected_error": "Not Found"
+          },
+          {
+            "description": "Verify file does not exist in DynamoDB before deletion attempt",
+            "command": "aws dynamodb get-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"nonexistent\"}}'",
+            "expected_status": 0,
+            "expected_item": false
+          }
+        ]
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": {
+          "results": {
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/nonexistent.jpg": {
+              "success": false,
+              "step_failed": "file_check",
+              "errors": ["File with ID nonexistent not found"]
+            }
+          },
+          "total": 1,
+          "successful": 0,
+          "failed": 1
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Missing URL parameter with improved error format",
+      "input": {
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 400,
+        "body": {
+          "error": "URLs are required"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Test deletion failure in S3 step",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg"
+        },
+        "mock_failures": {
+          "s3_delete": true
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": {
+          "results": {
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg": {
+              "success": false,
+              "file_id": "crows_1",
+              "step_failed": "s3",
+              "errors": ["S3 deletion failed"]
+            }
+          },
+          "total": 1,
+          "successful": 0,
+          "failed": 1
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Test deletion failure in tags step",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg"
+        },
+        "mock_failures": {
+          "tags_delete": true
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": {
+          "results": {
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg": {
+              "success": false,
+              "file_id": "crows_1",
+              "s3_results": {
+                "original": true,
+                "thumbnail": true,
+                "tagged": false
+              },
+              "step_failed": "tags",
+              "errors": ["Tag deletion failed"]
+            }
+          },
+          "total": 1,
+          "successful": 0,
+          "failed": 1
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Test deletion failure in metadata step",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg"
+        },
+        "mock_failures": {
+          "metadata_delete": true
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": {
+          "results": {
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg": {
+              "success": false,
+              "file_id": "crows_1",
+              "s3_results": {
+                "original": true,
+                "thumbnail": true,
+                "tagged": false
+              },
+              "tags_deleted": [
+                {
+                  "tag": "crow",
+                  "deleted": true
+                }
+              ],
+              "step_failed": "metadata",
+              "errors": ["Metadata deletion failed"]
+            }
+          },
+          "total": 1,
+          "successful": 0,
+          "failed": 1
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Test file with only S3 original but no thumbnail or DynamoDB entries",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/partial_file.jpg"
+        },
+        "setup": {
+          "s3": {
+            "put": [
+              {
+                "bucket": "5225birdtags3-01",
+                "key": "originals/partial_file.jpg",
+                "body": "test file content"
+              }
+            ]
+          }
+        }
+      },
+      "verification": {
+        "pre_deletion": [
+          {
+            "description": "Verify file exists in S3 before deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key originals/partial_file.jpg",
+            "expected_status": 0
+          },
+          {
+            "description": "Verify thumbnail does not exist in S3 before deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key thumbnails/partial_file_thumbnail.jpg",
+            "expected_status": 1,
+            "expected_error": "Not Found"
+          },
+          {
+            "description": "Verify file does not exist in DynamoDB before deletion",
+            "command": "aws dynamodb get-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"partial_file\"}}'",
+            "expected_status": 0,
+            "expected_item": false
+          }
+        ],
+        "post_deletion": [
+          {
+            "description": "Verify file removed from S3 after deletion",
+            "command": "aws s3api head-object --bucket 5225birdtags3-01 --key originals/partial_file.jpg",
+            "expected_status": 1,
+            "expected_error": "Not Found"
+          }
+        ]
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": {
+          "results": {
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/partial_file.jpg": {
+              "success": false,
+              "step_failed": "file_check",
+              "errors": ["File with ID partial_file not found"]
+            }
+          },
+          "total": 1,
+          "successful": 0,
+          "failed": 1
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Test malformed URL",
+      "input": {
+        "body": {
+          "url": "invalid-url-no-file-id"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": {
+          "results": {
+            "invalid-url-no-file-id": {
+              "success": false,
+              "step_failed": "url_parsing",
+              "errors": ["No file found with URL invalid-url-no-file-id"]
+            }
+          },
+          "total": 1,
+          "successful": 0,
+          "failed": 1
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      }
+    },
+    {
+      "description": "Debug test with detailed information",
+      "input": {
+        "body": {
+          "url": "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg"
+        },
+        "debug": true
+      },
+      "verification": {
+        "pre_deletion": [
+          {
+            "description": "Verify DynamoDB table structure",
+            "command": "aws dynamodb describe-table --table-name birdtag-medias",
+            "expected_status": 0
+          },
+          {
+            "description": "Check if item exists in DynamoDB with scan",
+            "command": "aws dynamodb scan --table-name birdtag-medias --filter-expression 'file_id = :fid' --expression-attribute-values '{\":fid\":{\"S\":\"crows_1\"}}'",
+            "expected_status": 0
+          },
+          {
+            "description": "Check if tag exists in DynamoDB with scan",
+            "command": "aws dynamodb scan --table-name birdtag-tags --filter-expression 'file_id = :fid' --expression-attribute-values '{\":fid\":{\"S\":\"crows_1\"}}'",
+            "expected_status": 0
+          },
+          {
+            "description": "Verify S3 bucket permissions",
+            "command": "aws s3api get-bucket-acl --bucket 5225birdtags3-01",
+            "expected_status": 0
+          }
+        ]
+      },
+      "expected": {
+        "statusCode": 200,
+        "body": {
+          "results": {
+            "https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg": {
+              "success": true,
+              "file_id": "crows_1"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "test_runner": {
+    "setup": {
+      "description": "Setup test environment for file deletion tests",
+      "commands": [
+        {
+          "description": "Make sure test files exist in S3",
+          "command": "aws s3 cp test-data/sample.jpg s3://5225birdtags3-01/originals/crows_1.jpg || echo 'File already exists'"
+        },
+        {
+          "description": "Make sure test files exist in S3",
+          "command": "aws s3 cp test-data/sample.jpg s3://5225birdtags3-01/thumbnails/crows_1_thumbnail.jpg || echo 'File already exists'"
+        },
+        {
+          "description": "Make sure test files exist in S3",
+          "command": "aws s3 cp test-data/sample.jpg s3://5225birdtags3-01/originals/crows_2.jpg || echo 'File already exists'"
+        },
+        {
+          "description": "Make sure test files exist in S3",
+          "command": "aws s3 cp test-data/sample.jpg s3://5225birdtags3-01/thumbnails/crows_2_thumbnail.jpg || echo 'File already exists'"
+        },
+        {
+          "description": "Make sure test files exist in S3",
+          "command": "aws s3 cp test-data/sample.jpg s3://5225birdtags3-01/originals/crows_3.jpg || echo 'File already exists'"
+        },
+        {
+          "description": "Make sure test files exist in S3",
+          "command": "aws s3 cp test-data/sample.jpg s3://5225birdtags3-01/thumbnails/crows_3_thumbnail.jpg || echo 'File already exists'"
+        },
+        {
+          "description": "Make sure crows_1 metadata exists in DynamoDB",
+          "command": "aws dynamodb put-item --table-name birdtag-medias --item '{\"file_id\":{\"S\":\"crows_1\"},\"media_type\":{\"S\":\"image/jpeg\"},\"image_url\":{\"S\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_1.jpg\"},\"thumbnail_url\":{\"S\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_1_thumbnail.jpg\"},\"upload_time\":{\"S\":\"2025-06-06T04:27:08.496370\"},\"upload_by\":{\"S\":\"system\"}}' || echo 'Item may already exist'"
+        },
+        {
+          "description": "Make sure crows_2 metadata exists in DynamoDB",
+          "command": "aws dynamodb put-item --table-name birdtag-medias --item '{\"file_id\":{\"S\":\"crows_2\"},\"media_type\":{\"S\":\"image/jpeg\"},\"image_url\":{\"S\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_2.jpg\"},\"thumbnail_url\":{\"S\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_2_thumbnail.jpg\"},\"upload_time\":{\"S\":\"2025-06-05T10:36:40.483495\"},\"upload_by\":{\"S\":\"system\"}}' || echo 'Item may already exist'"
+        },
+        {
+          "description": "Make sure crows_3 metadata exists in DynamoDB",
+          "command": "aws dynamodb put-item --table-name birdtag-medias --item '{\"file_id\":{\"S\":\"crows_3\"},\"media_type\":{\"S\":\"image/jpeg\"},\"image_url\":{\"S\":\"https://5225birdtags3-01.s3.amazonaws.com/originals/crows_3.jpg\"},\"thumbnail_url\":{\"S\":\"https://5225birdtags3-01.s3.amazonaws.com/thumbnails/crows_3_thumbnail.jpg\"},\"upload_time\":{\"S\":\"2025-06-06T04:27:06.675858\"},\"upload_by\":{\"S\":\"system\"}}' || echo 'Item may already exist'"
+        },
+        {
+          "description": "Make sure crows_1 tag exists in DynamoDB",
+          "command": "aws dynamodb put-item --table-name birdtag-tags --item '{\"file_id\":{\"S\":\"crows_1\"},\"tag\":{\"S\":\"crow\"},\"count\":{\"S\":\"7\"}}' || echo 'Item may already exist'"
+        },
+        {
+          "description": "Make sure crows_2 tag exists in DynamoDB",
+          "command": "aws dynamodb put-item --table-name birdtag-tags --item '{\"file_id\":{\"S\":\"crows_2\"},\"tag\":{\"S\":\"crow\"},\"count\":{\"S\":\"6\"}}' || echo 'Item may already exist'"
+        },
+        {
+          "description": "Make sure crows_3 tag exists in DynamoDB",
+          "command": "aws dynamodb put-item --table-name birdtag-tags --item '{\"file_id\":{\"S\":\"crows_3\"},\"tag\":{\"S\":\"corw\"},\"count\":{\"S\":\"18\"}}' || echo 'Item may already exist'"
+        }
+      ]
+    },
+    "cleanup": {
+      "description": "Clean up test environment after file deletion tests",
+      "commands": [
+        {
+          "description": "Remove any remaining test files from S3",
+          "command": "aws s3 rm s3://5225birdtags3-01/originals/crows_1.jpg --quiet || true"
+        },
+        {
+          "description": "Remove any remaining test files from S3",
+          "command": "aws s3 rm s3://5225birdtags3-01/thumbnails/crows_1_thumbnail.jpg --quiet || true"
+        },
+        {
+          "description": "Remove any remaining test files from S3",
+          "command": "aws s3 rm s3://5225birdtags3-01/originals/crows_2.jpg --quiet || true"
+        },
+        {
+          "description": "Remove any remaining test files from S3",
+          "command": "aws s3 rm s3://5225birdtags3-01/thumbnails/crows_2_thumbnail.jpg --quiet || true"
+        },
+        {
+          "description": "Remove any remaining test files from S3",
+          "command": "aws s3 rm s3://5225birdtags3-01/originals/crows_3.jpg --quiet || true"
+        },
+        {
+          "description": "Remove any remaining test files from S3",
+          "command": "aws s3 rm s3://5225birdtags3-01/thumbnails/crows_3_thumbnail.jpg --quiet || true"
+        },
+        {
+          "description": "Remove any remaining test files from S3",
+          "command": "aws s3 rm s3://5225birdtags3-01/originals/partial_file.jpg --quiet || true"
+        },
+        {
+          "description": "Remove any remaining test items from DynamoDB",
+          "command": "aws dynamodb delete-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"crows_1\"}}' || true"
+        },
+        {
+          "description": "Remove any remaining test items from DynamoDB",
+          "command": "aws dynamodb delete-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"crows_2\"}}' || true"
+        },
+        {
+          "description": "Remove any remaining test items from DynamoDB",
+          "command": "aws dynamodb delete-item --table-name birdtag-medias --key '{\"file_id\":{\"S\":\"crows_3\"}}' || true"
+        },
+        {
+          "description": "Remove any remaining test items from DynamoDB",
+          "command": "aws dynamodb delete-item --table-name birdtag-tags --key '{\"file_id\":{\"S\":\"crows_1\"},\"tag\":{\"S\":\"crow\"}}' || true"
+        },
+        {
+          "description": "Remove any remaining test items from DynamoDB",
+          "command": "aws dynamodb delete-item --table-name birdtag-tags --key '{\"file_id\":{\"S\":\"crows_2\"},\"tag\":{\"S\":\"crow\"}}' || true"
+        },
+        {
+          "description": "Remove any remaining test items from DynamoDB",
+          "command": "aws dynamodb delete-item --table-name birdtag-tags --key '{\"file_id\":{\"S\":\"crows_3\"},\"tag\":{\"S\":\"corw\"}}' || true"
+        }
+      ]
+    }
+  }
+}
